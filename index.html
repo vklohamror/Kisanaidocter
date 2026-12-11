@@ -366,7 +366,6 @@
     </div>
 
     <script>
-        // --- Core State Variables ---
         let compressedBase64 = "";
         let currentDiagnosis = null;
         let currentLang = "hi";
@@ -377,7 +376,6 @@
             return (localStorage.getItem('kisan_ai_custom_key') || DEFAULT_API_KEY).trim();
         }
 
-        // --- All 22 Indian Scheduled Languages + English ---
         const translations = {
             hi: { name: "Hindi", locale: "hi-IN", scanHeading: "पौधे की जाँच करें", scanSub: "रोगग्रस्त पत्ती या पौधे की साफ फोटो खींचें या गैलरी से चुनें", btnCamera: "कैमरा खोलें", btnGallery: "फोटो चुनें", analyzeBtn: "🔍 तुरंत बीमारी पहचानें", loadingTitle: "फोटो को हल्का करके जाँच रहे हैं...", loadingSub: "स्लो नेट पर भी तेज़ काम करने के लिए डेटा कंप्रेस किया गया है" },
             en: { name: "English", locale: "en-IN", scanHeading: "Scan Your Crop", scanSub: "Take a clear photo of the affected leaf or choose from gallery", btnCamera: "Open Camera", btnGallery: "Choose Photo", analyzeBtn: "🔍 Diagnose Disease Now", loadingTitle: "Compressing & Analyzing Crop...", loadingSub: "Ultra-lite mode active for fast results on slow internet" },
@@ -416,7 +414,6 @@
             setTimeout(() => box.classList.add('hidden'), 5000);
         }
 
-        // --- Share App & Share Diagnosis Functions ---
         async function shareApp() {
             const appUrl = window.location.href.startsWith('http') ? window.location.href : 'https://vklohamror.github.io/kisanaidocter/';
             const shareText = `🌱 *KisanAI - स्मार्ट फसल डॉक्टर* 🌾\nअब घर बैठे अपने मोबाइल से फोटो खींचकर फसल की बीमारी और सटीक दवा जानें (22 भारतीय भाषाओं में उपलब्ध)!\n\nअभी इस्तेमाल करें: ${appUrl}`;
@@ -465,7 +462,6 @@
             document.getElementById('loadingSub').innerText = t.loadingSub;
         }
 
-        // --- Ultra-Lite Image Compression Engine ---
         function handleImageSelect(event) {
             const file = event.target.files[0];
             if (!file) return;
@@ -551,7 +547,6 @@
             throw new Error(lastError);
         }
 
-        // --- AI Crop Diagnosis ---
         async function analyzeCrop() {
             if (!compressedBase64) {
                 showToast("कृपया पहले पौधे की फोटो चुनें या खींचें।");
