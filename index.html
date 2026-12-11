@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -65,7 +66,7 @@
             
             <!-- Language Selector & Settings -->
             <div class="flex items-center space-x-1.5 shrink-0">
-                <button onclick="openSettings()" title="API सेटिंग्स" class="bg-green-800/80 hover:bg-green-900 text-white p-2 rounded-lg border border-green-500">
+                <button type="button" onclick="openSettings()" title="API सेटिंग्स" class="bg-green-800/80 hover:bg-green-900 active:scale-95 text-white p-2 rounded-lg border border-green-500 cursor-pointer">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
                         <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
@@ -102,12 +103,16 @@
 
     <!-- Main Container (100% Full Screen Width) -->
     <main class="flex-grow w-full px-3 py-3 space-y-3.5">
+
+        <!-- Custom Notification Box -->
+        <div id="toastBox" class="hidden fixed bottom-20 left-1/2 transform -translate-x-1/2 bg-slate-900 text-white text-sm font-medium px-4 py-3 rounded-xl shadow-xl z-50 w-11/12 max-w-sm text-center transition-all">
+            <span id="toastMsg"></span>
         </div>
 
         <!-- Quick Status & Smart Advisory Banner -->
         <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-green-100 flex items-center justify-between">
             <div class="flex items-center space-x-3">
-                <div class="bg-amber-100 text-amber-600 p-2.5 rounded-xl">
+                <div class="bg-amber-100 text-amber-600 p-2.5 rounded-xl shrink-0">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
                     </svg>
@@ -117,7 +122,7 @@
                     <p id="bannerSub" class="text-xs text-slate-500">सुबह या शाम के समय ही दवा का छिड़काव करें</p>
                 </div>
             </div>
-            <button onclick="openCalculator()" class="bg-green-50 hover:bg-green-100 text-green-700 text-xs font-bold py-2 px-3 rounded-xl border border-green-200 transition">
+            <button type="button" onclick="openCalculator()" class="bg-green-50 hover:bg-green-100 text-green-700 text-xs font-bold py-2 px-3 rounded-xl border border-green-200 transition shrink-0">
                 खाद गणित
             </button>
         </div>
@@ -141,7 +146,7 @@
                 <div id="compressionBadge" class="absolute top-2 right-2 bg-black/75 text-lime-300 text-[10px] font-bold px-2.5 py-1 rounded-full backdrop-blur-sm">
                     डेटा बचाया गया: 92% (तेज़ मोड)
                 </div>
-                <button onclick="resetApp()" class="absolute top-2 left-2 bg-red-600 text-white p-1.5 rounded-full shadow-md">
+                <button type="button" onclick="resetApp()" class="absolute top-2 left-2 bg-red-600 text-white p-1.5 rounded-full shadow-md">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
                     </svg>
@@ -154,14 +159,14 @@
 
             <!-- Big Touch-Friendly Buttons for Farmers -->
             <div class="grid grid-cols-2 gap-3 pt-1">
-                <button onclick="document.getElementById('cameraInput').click()" class="bg-green-600 hover:bg-green-700 active:scale-95 text-white font-bold py-3.5 px-3 rounded-2xl shadow-md flex flex-col items-center justify-center space-y-1 transition">
+                <button type="button" onclick="document.getElementById('cameraInput').click()" class="bg-green-600 hover:bg-green-700 active:scale-95 text-white font-bold py-3.5 px-3 rounded-2xl shadow-md flex flex-col items-center justify-center space-y-1 transition">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
                     </svg>
                     <span id="btnCamera" class="text-sm">कैमरा खोलें</span>
                 </button>
 
-                <button onclick="document.getElementById('galleryInput').click()" class="bg-emerald-50 hover:bg-emerald-100 active:scale-95 text-emerald-800 border-2 border-emerald-300 font-bold py-3.5 px-3 rounded-2xl flex flex-col items-center justify-center space-y-1 transition">
+                <button type="button" onclick="document.getElementById('galleryInput').click()" class="bg-emerald-50 hover:bg-emerald-100 active:scale-95 text-emerald-800 border-2 border-emerald-300 font-bold py-3.5 px-3 rounded-2xl flex flex-col items-center justify-center space-y-1 transition">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
                     </svg>
@@ -170,12 +175,12 @@
             </div>
 
             <!-- Analyze Action Button -->
-            <button id="analyzeBtn" onclick="analyzeCrop()" class="hidden w-full bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 active:scale-95 text-white font-extrabold text-base py-4 rounded-2xl shadow-lg flex items-center justify-center space-x-2 transition">
+            <button type="button" id="analyzeBtn" onclick="analyzeCrop()" class="hidden w-full bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 active:scale-95 text-white font-extrabold text-base py-4 rounded-2xl shadow-lg flex items-center justify-center space-x-2 transition">
                 <span>🔍 तुरंत बीमारी पहचानें</span>
             </button>
         </div>
 
-        <!-- Loading State (Optimized for Slow Net feedback) -->
+        <!-- Loading State -->
         <div id="loadingCard" class="hidden bg-white rounded-3xl p-6 shadow-md border border-green-200 text-center space-y-3">
             <div class="loader-spin mx-auto"></div>
             <h3 id="loadingTitle" class="text-base font-bold text-slate-800">फोटो को हल्का करके जाँच रहे हैं...</h3>
@@ -189,218 +194,203 @@
             <div class="bg-white rounded-3xl p-4 shadow-md border-l-8 border-green-600 space-y-3">
                 <div class="flex justify-between items-start">
                     <div>
-        // Multi-language UI Translations (All 22 Indian Scheduled Languages + English)
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-green-700 bg-green-100 px-2.5 py-0.5 rounded-full">पहचाना गया पौधा</span>
+                        <h2 id="resPlantName" class="text-xl font-extrabold text-slate-900 mt-1">--</h2>
+                        <p id="resScientificName" class="text-xs text-slate-500 italic">--</p>
+                    </div>
+                    <!-- Listen Audio Button -->
+                    <button type="button" id="speakBtn" onclick="toggleSpeech()" class="bg-blue-600 hover:bg-blue-700 text-white p-3 rounded-2xl shadow-md flex items-center space-x-1.5 transition">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path>
+                        </svg>
+                        <span class="text-xs font-bold">सुनें</span>
+                    </button>
+                </div>
+
+                <!-- Disease & Severity Pill -->
+                <div id="diseaseBox" class="p-3 rounded-2xl bg-red-50 border border-red-200">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-red-700">समस्या / बीमारी:</span>
+                        <span id="resSeverity" class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-red-600 text-white">गंभीर</span>
+                    </div>
+                    <h3 id="resDiseaseName" class="text-lg font-extrabold text-red-900 mt-0.5">--</h3>
+                    <p id="resSymptoms" class="text-xs text-slate-700 mt-1.5 leading-relaxed">--</p>
+                </div>
+            </div>
+
+            <!-- Advanced Treatment Tabs -->
+            <div class="bg-white rounded-3xl p-4 shadow-md border border-slate-200 space-y-3">
+                <h3 class="text-base font-extrabold text-slate-800 flex items-center">
+                    <span class="bg-green-600 text-white w-6 h-6 rounded-full inline-flex items-center justify-center text-xs mr-2">✓</span>
+                    सटीक इलाज और दवाइयाँ
+                </h3>
+
+                <!-- Tab Buttons -->
+                <div class="grid grid-cols-3 gap-1.5 bg-slate-100 p-1 rounded-2xl">
+                    <button type="button" onclick="switchTab('organic')" id="tabOrganic" class="py-2 text-xs font-extrabold rounded-xl bg-green-600 text-white shadow-sm transition">
+                        🌿 देसी/जैविक
+                    </button>
+                    <button type="button" onclick="switchTab('chemical')" id="tabChemical" class="py-2 text-xs font-bold rounded-xl text-slate-600 hover:bg-white transition">
+                        🧪 रासायनिक दवा
+                    </button>
+                    <button type="button" onclick="switchTab('prevent')" id="tabPrevent" class="py-2 text-xs font-bold rounded-xl text-slate-600 hover:bg-white transition">
+                        🛡️ बचाव टिप्स
+                    </button>
+                </div>
+
+                <!-- Tab Content: Organic -->
+                <div id="contentOrganic" class="space-y-2 pt-1">
+                    <div class="bg-green-50/70 border border-green-200 rounded-2xl p-3">
+                        <p class="text-xs font-bold text-green-800 mb-1">घर पर तैयार होने वाला जैविक इलाज:</p>
+                        <p id="resOrganic" class="text-sm text-slate-800 leading-relaxed">--</p>
+                    </div>
+                </div>
+
+                <!-- Tab Content: Chemical -->
+                <div id="contentChemical" class="hidden space-y-2 pt-1">
+                    <div class="bg-blue-50/70 border border-blue-200 rounded-2xl p-3 space-y-2">
+                        <div>
+                            <p class="text-xs font-bold text-blue-800">दवा का नाम (Technical/Salt):</p>
+                            <p id="resChemicalName" class="text-sm font-extrabold text-slate-900">--</p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 pt-1 border-t border-blue-200">
+                            <div>
+                                <p class="text-[11px] font-bold text-slate-500">मात्रा (प्रति पंप / एकड़):</p>
+                                <p id="resDosage" class="text-xs font-extrabold text-blue-900">--</p>
+                            </div>
+                            <div>
+                                <p class="text-[11px] font-bold text-slate-500">अनुमानित खर्च:</p>
+                                <p id="resCost" class="text-xs font-extrabold text-emerald-700">--</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab Content: Prevention -->
+                <div id="contentPrevent" class="hidden space-y-2 pt-1">
+                    <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-3">
+                        <p class="text-xs font-bold text-amber-800 mb-1">आगे फसल को कैसे बचाएं:</p>
+                        <p id="resPrevention" class="text-sm text-slate-800 leading-relaxed">--</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Follow-up Question Box -->
+            <div class="bg-white rounded-3xl p-4 shadow-md border border-green-200 space-y-2.5">
+                <h4 class="text-sm font-extrabold text-slate-800">💬 डॉक्टर से और सवाल पूछें</h4>
+                <div class="flex space-x-2">
+                    <input type="text" id="followUpInput" placeholder="जैसे: क्या यूरिया डाल सकते हैं?" class="flex-grow bg-slate-100 text-sm px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-green-500">
+                    <button type="button" onclick="askFollowUp()" id="askBtn" class="bg-green-600 hover:bg-green-700 text-white font-bold px-4 py-2.5 rounded-xl text-sm shadow-sm transition">
+                        पूछें
+                    </button>
+                </div>
+                <div id="followUpAnswer" class="hidden bg-slate-50 p-3 rounded-xl text-xs text-slate-800 border border-slate-200 leading-relaxed"></div>
+            </div>
+
+        </div>
+
+        <!-- Recent History Section -->
+        <div id="historySection" class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200 space-y-2.5">
+            <div class="flex items-center justify-between">
+                <h3 class="text-sm font-extrabold text-slate-700">🕒 पिछली जाँच (बिना इंटरनेट देखें)</h3>
+                <button type="button" onclick="clearHistory()" class="text-[11px] text-red-600 font-bold">साफ़ करें</button>
+            </div>
+            <div id="historyList" class="space-y-2 text-xs text-slate-500">
+                <p>अभी तक कोई जाँच नहीं की गई है।</p>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Fertilizer & Spray Dosage Calculator Modal -->
+    <div id="calcModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-5 space-y-4 shadow-2xl">
+            <div class="flex justify-between items-center border-b pb-2">
+                <h3 class="text-base font-extrabold text-green-800">🧮 स्प्रे और खाद कैलकुलेटर</h3>
+                <button type="button" onclick="closeCalculator()" class="text-slate-400 hover:text-slate-700 font-bold text-lg px-2">✕</button>
+            </div>
+            <div class="space-y-3">
+                <div>
+                    <label class="text-xs font-bold text-slate-600 block mb-1">खेत का क्षेत्रफल (एकड़ में):</label>
+                    <input type="number" id="acreInput" value="1" min="0.1" step="0.5" oninput="calculateSpray()" class="w-full bg-slate-100 border border-slate-300 rounded-xl px-3 py-2 text-base font-bold">
+                </div>
+                <div>
+                    <label class="text-xs font-bold text-slate-600 block mb-1">स्प्रे पंप की क्षमता (लीटर):</label>
+                    <select id="pumpSize" onchange="calculateSpray()" class="w-full bg-slate-100 border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold">
+                        <option value="15">15 लीटर वाला पंप</option>
+                        <option value="16" selected>16 लीटर वाला बैटरी पंप</option>
+                        <option value="20">20 लीटर वाला पंप</option>
+                    </select>
+                </div>
+                <div class="bg-green-50 p-3 rounded-2xl border border-green-200 space-y-1">
+                    <p class="text-xs text-slate-600">कुल पानी की आवश्यकता: <strong id="calcWater" class="text-green-800">150 लीटर</strong></p>
+                    <p class="text-xs text-slate-600">कुल पंप (टंकी) लगेंगे: <strong id="calcPumps" class="text-green-800">9.5 पंप</strong></p>
+                </div>
+            </div>
+            <button type="button" onclick="closeCalculator()" class="w-full bg-green-600 text-white font-bold py-2.5 rounded-xl text-sm">ठीक है</button>
+        </div>
+    </div>
+
+    <!-- APK / Standalone API Key Setup Modal -->
+    <div id="settingsModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-5 space-y-4 shadow-2xl">
+            <div class="flex justify-between items-center border-b pb-2">
+                <h3 class="text-base font-extrabold text-green-800">⚙️ ऐप सेटिंग्स (API Key)</h3>
+                <button type="button" onclick="closeSettings()" class="text-slate-400 hover:text-slate-700 font-bold text-lg px-2">✕</button>
+            </div>
+            <div class="space-y-2.5">
+                <p class="text-xs text-slate-600 leading-relaxed">
+                    AI फसल डॉक्टर को चलाने के लिए यहाँ अपनी मुफ्त <strong>Google Gemini API Key</strong> पेस्ट करें:
+                </p>
+                <input type="text" id="customApiKeyInput" placeholder="AIzaSy... (यहाँ API Key पेस्ट करें)" class="w-full bg-slate-100 border border-slate-300 rounded-xl px-3 py-2.5 text-xs font-mono">
+                <p class="text-[11px] text-green-700">यह Key केवल आपके फोन में ही सुरक्षित सेव रहेगी।</p>
+            </div>
+            <div class="flex space-x-2">
+                <button type="button" onclick="saveApiKey()" class="flex-1 bg-green-600 text-white font-bold py-2.5 rounded-xl text-sm">सेव करें</button>
+                <button type="button" onclick="closeSettings()" class="px-4 bg-slate-200 text-slate-700 font-bold py-2.5 rounded-xl text-sm">बंद करें</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Core State Variables ---
+        let compressedBase64 = "";
+        let currentDiagnosis = null;
+        let currentLang = "hi";
+        let isSpeaking = false;
+        
+        const DEFAULT_API_KEY = ""; 
+        function getActiveApiKey() {
+            return localStorage.getItem('kisan_ai_custom_key') || DEFAULT_API_KEY;
+        }
+
+        // --- All 22 Indian Scheduled Languages + English ---
         const translations = {
-            hi: {
-                name: "Hindi", locale: "hi-IN",
-                scanHeading: "पौधे की जाँच करें",
-                scanSub: "रोगग्रस्त पत्ती या पौधे की साफ फोटो खींचें या गैलरी से चुनें",
-                btnCamera: "कैमरा खोलें", btnGallery: "फोटो चुनें",
-                analyzeBtn: "🔍 तुरंत बीमारी पहचानें",
-                loadingTitle: "फोटो को हल्का करके जाँच रहे हैं...",
-                loadingSub: "स्लो नेट पर भी तेज़ काम करने के लिए डेटा कंप्रेस किया गया है"
-            },
-            en: {
-                name: "English", locale: "en-IN",
-                scanHeading: "Scan Your Crop",
-                scanSub: "Take a clear photo of the affected leaf or choose from gallery",
-                btnCamera: "Open Camera", btnGallery: "Choose Photo",
-                analyzeBtn: "🔍 Diagnose Disease Now",
-                loadingTitle: "Compressing & Analyzing Crop...",
-                loadingSub: "Ultra-lite mode active for fast results on slow internet"
-            },
-            as: {
-                name: "Assamese", locale: "as-IN",
-                scanHeading: "শস্য পৰীক্ষা কৰক",
-                scanSub: "বেমাৰী পাত বা গছৰ স্পষ্ট ফটো তোলক বা গেলাৰীৰ পৰা বাছক",
-                btnCamera: "কেমেৰা খোলক", btnGallery: "ফটো বাছক",
-                analyzeBtn: "🔍 লগে লগে বেমাৰ চিনাক্ত কৰক",
-                loadingTitle: "ফটো সৰু কৰি পৰীক্ষা কৰি থকা হৈছে...",
-                loadingSub: "কম ইণ্টাৰনেটতো দ্ৰুত কাম কৰিবলৈ ডাটা কম কৰা হৈছে"
-            },
-            bn: {
-                name: "Bengali", locale: "bn-IN",
-                scanHeading: "ফসল পরীক্ষা করুন",
-                scanSub: "আক্রান্ত পাতা বা গাছের পরিষ্কার ছবি তুলুন বা গ্যালারি থেকে বেছে নিন",
-                btnCamera: "ক্যামেরা খুলুন", btnGallery: "ছবি বাছুন",
-                analyzeBtn: "🔍 এখনই রোগ শনাক্ত করুন",
-                loadingTitle: "ছবি হালকা করে পরীক্ষা করা হচ্ছে...",
-                loadingSub: "ধীরগতির নেটে দ্রুত কাজের জন্য ডেটা কমপ্রেস করা হয়েছে"
-            },
-            brx: {
-                name: "Bodo", locale: "hi-IN",
-                scanHeading: "फसलखौ नायबिजिर",
-                scanSub: "बेमार नांनाय बिलाइ एबा लाइफांनि रोखा सावगारि खेब एबा गेलेरीनिफ्राय सायख",
-                btnCamera: "केमेरा खेव", btnGallery: "सावगारि सायख",
-                analyzeBtn: "🔍 थाबैनो बेमार सिनायथि",
-                loadingTitle: "सावगारिखौ रेजें खालामना नायबिजिरगासिनो दं...",
-                loadingSub: "लासे नेटआवबो गोख्रै खामानि मावनो थाखाय डाटा खमायनाय जादों"
-            },
-            doi: {
-                name: "Dogri", locale: "hi-IN",
-                scanHeading: "फसल दी जांच करो",
-                scanSub: "बमार पत्ते जां बूटे दी साफ फोटो खिच्चो जां गैलरी चा चुनो",
-                btnCamera: "कैमरा खोह्‌ल्लो", btnGallery: "फोटो चुनो",
-                analyzeBtn: "🔍 फौरन बमारी पन्छानो",
-                loadingTitle: "फोटो गी हल्का करियै जांचेआ जा करदा ऐ...",
-                loadingSub: "स्लो नेट पर बी तेज कम्म करने आस्तै डेटा घट्ट कीता गेआ ऐ"
-            },
-            gu: {
-                name: "Gujarati", locale: "gu-IN",
-                scanHeading: "પાકની તપાસ કરો",
-                scanSub: "રોગિષ્ઠ પાંદડા અથવા છોડનો સ્પષ્ટ ફોટો પાડો અથવા ગેલેરીમાંથી પસંદ કરો",
-                btnCamera: "કેમેરા ખોલો", btnGallery: "ફોટો પસંદ કરો",
-                analyzeBtn: "🔍 તરત જ રોગ ઓળખો",
-                loadingTitle: "ફોટો હળવો કરીને તપાસ થઈ રહી છે...",
-                loadingSub: "ધીમા નેટ પર પણ ઝડપી કામ કરવા માટે ડેટા ઓછો કરાયો છે"
-            },
-            kn: {
-                name: "Kannada", locale: "kn-IN",
-                scanHeading: "ಬೆಳೆಯನ್ನು ಪರೀಕ್ಷಿಸಿ",
-                scanSub: "ರೋಗಪೀಡಿತ ಎಲೆ ಅಥವಾ ಸಸ್ಯದ ಸ್ಪಷ್ಟ ಫೋಟೋ ತೆಗೆಯಿರಿ ಅಥವಾ ಗ್ಯಾಲರಿಯಿಂದ ಆರಿಸಿ",
-                btnCamera: "ಕ್ಯಾಮೆರಾ ತೆರೆಯಿರಿ", btnGallery: "ಫೋಟೋ ಆರಿಸಿ",
-                analyzeBtn: "🔍 ತಕ್ಷಣ ರೋಗವನ್ನು ಪತ್ತೆಹಚ್ಚಿ",
-                loadingTitle: "ಫೋಟೋವನ್ನು ಚಿಕ್ಕದಾಗಿಸಿ ಪರೀಕ್ಷಿಸಲಾಗುತ್ತಿದೆ...",
-                loadingSub: "ನಿಧಾನಗತಿಯ ನೆಟ್‌ನಲ್ಲಿಯೂ ವೇಗವಾಗಿ ಕೆಲಸ ಮಾಡಲು ಡೇಟಾ ಕಡಿಮೆ ಮಾಡಲಾಗಿದೆ"
-            },
-            ks: {
-                name: "Kashmiri", locale: "ur-IN",
-                scanHeading: "فصلچ جانچ کٔریو",
-                scanSub: "بیمار پنہٕ یا کلہٕ ہنز صاف فوٹو تلیو یا گیلری منز ژٲریو",
-                btnCamera: "کیمرہ کھولیو", btnGallery: "فوٹو ژٲریو",
-                analyzeBtn: "🔍 فورن بیماری پہچانیو",
-                loadingTitle: "فوٹو ہلکہٕ کٔرتھ جانچ گژھان چھِ...",
-                loadingSub: "سلو نیٹ پیٹھ تہِ تیز کٲم کرنہٕ خاطرٕ ڈیٹا کم کرنہٕ آو"
-            },
-            kok: {
-                name: "Konkani", locale: "kok-IN",
-                scanHeading: "पिकाची तपासणी करात",
-                scanSub: "रोग जाल्ल्या पानाचो वा झाडाचो स्पष्ट फोटो काडात वा गॅलरींतल्यान वेंचात",
-                btnCamera: "कॅमेरा उगडात", btnGallery: "फोटो वेंचात",
-                analyzeBtn: "🔍 रोखडोच रोग वळखात",
-                loadingTitle: "फोटो ल्हान करून तपासणी चालू आसा...",
-                loadingSub: "ल्हव नेटार लेगीत वेगान काम करपाक डेटा उणो केला"
-            },
-            mai: {
-                name: "Maithili", locale: "hi-IN",
-                scanHeading: "फसलक जाँच करू",
-                scanSub: "रोग लागल पात वा गाछक साफ फोटो खींचू वा गैलरी सँ चुनू",
-                btnCamera: "कैमरा खोलू", btnGallery: "फोटो चुनू",
-                analyzeBtn: "🔍 तुरन्त बीमारी पहचानू",
-                loadingTitle: "फोटो केँ हल्का कऽ के जाँच कएल जा रहल अछि...",
-                loadingSub: "धीमा नेट पर सेहो तेज काज करबाक लेल डेटा कम कएल गेल अछि"
-            },
-            ml: {
-                name: "Malayalam", locale: "ml-IN",
-                scanHeading: "വിള പരിശോധിക്കുക",
-                scanSub: "രോഗം ബാധിച്ച ഇലയുടെയോ ചെടിയുടെയോ വ്യക്തമായ ഫോട്ടോ എടുക്കുക",
-                btnCamera: "ക്യാമറ തുറക്കുക", btnGallery: "ഫോട്ടോ തിരഞ്ഞെടുക്കുക",
-                analyzeBtn: "🔍 ഉടൻ രോഗം തിരിച്ചറിയുക",
-                loadingTitle: "ഫോട്ടോ ചെറുതാക്കി പരിശോധിക്കുന്നു...",
-                loadingSub: "വേഗത കുറഞ്ഞ നെറ്റിലും വേഗത്തിൽ പ്രവർത്തിക്കാൻ ഡാറ്റ കുറച്ചിരിക്കുന്നു"
-            },
-            mni: {
-                name: "Manipuri", locale: "bn-IN",
-                scanHeading: "মহৈ-মরোং য়েংশিল্লু",
-                scanSub: "লায়না নাবা পাম্বী নত্ত্রগা মনাগী ময়েক শেংবা ফোটো নম্বু নত্ত্রগা গ্যালরীদগী খল্লু",
-                btnCamera: "ক্যামেরা হাংদোকউ", btnGallery: "ফোটো খল্লু",
-                analyzeBtn: "🔍 খুদক্তা লায়না মশক খঙদোকউ",
-                loadingTitle: "ফোটো পীকথোকহল্লগা য়েংশিল্লি...",
-                loadingSub: "তপ্পা নেটতসু য়াংনা থবক তৌনবা ডাটা হন্থহল্লে"
-            },
-            mr: {
-                name: "Marathi", locale: "mr-IN",
-                scanHeading: "पिकाची तपासणी करा",
-                scanSub: "रोगग्रस्त पानाचा किंवा रोपाचा स्पष्ट फोटो काढा किंवा गॅलरीतून निवडा",
-                btnCamera: "कॅमेरा उघडा", btnGallery: "फोटो निवडा",
-                analyzeBtn: "🔍 लगेच रोग ओळखा",
-                loadingTitle: "फोटो हलका करून तपासत आहोत...",
-                loadingSub: "स्लो नेटवरही जलद काम करण्यासाठी डेटा कॉम्प्रेस केला आहे"
-            },
-            ne: {
-                name: "Nepali", locale: "ne-IN",
-                scanHeading: "बालीको जाँच गर्नुहोस्",
-                scanSub: "रोग लागेको पात वा बिरुवाको स्पष्ट फोटो खिच्नुहोस् वा ग्यालेरीबाट छान्नुहोस्",
-                btnCamera: "क्यामेरा खोल्नुहोस्", btnGallery: "फोटो छान्नुहोस्",
-                analyzeBtn: "🔍 तुरुन्तै रोग पहिचान गर्नुहोस्",
-                loadingTitle: "फोटो सानो बनाएर जाँच गरिँदैछ...",
-                loadingSub: "सुस्त नेटमा पनि छिटो काम गर्न डेटा कम गरिएको छ"
-            },
-            or: {
-                name: "Odia", locale: "or-IN",
-                scanHeading: "ଫସଲ ପରୀକ୍ଷା କରନ୍ତୁ",
-                scanSub: "ରୋଗାକ୍ରାନ୍ତ ପତ୍ର କିମ୍ବା ଗଛର ସ୍ପଷ୍ଟ ଫଟୋ ଉଠାନ୍ତୁ କିମ୍ବା ଗ୍ୟାଲେରୀରୁ ବାଛନ୍ତୁ",
-                btnCamera: "କ୍ୟାମେରା ଖୋଲନ୍ତୁ", btnGallery: "ଫଟୋ ବାଛନ୍ତୁ",
-                analyzeBtn: "🔍 ତୁରନ୍ତ ରୋଗ ଚିହ୍ନଟ କରନ୍ତୁ",
-                loadingTitle: "ଫଟୋକୁ ହାଲୁକା କରି ଯାଞ୍ଚ କରାଯାଉଛି...",
-                loadingSub: "ଧୀର ନେଟରେ ମଧ୍ୟ ଦ୍ରୁତ କାମ କରିବା ପାଇଁ ଡାଟା କମ୍ କରାଯାଇଛି"
-            },
-            pa: {
-                name: "Punjabi", locale: "pa-IN",
-                scanHeading: "ਫਸਲ ਦੀ ਜਾਂਚ ਕਰੋ",
-                scanSub: "ਬਿਮਾਰ ਪੱਤੇ ਜਾਂ ਪੌਦੇ ਦੀ ਸਾਫ਼ ਫੋਟੋ ਖਿੱਚੋ ਜਾਂ ਗੈਲਰੀ ਵਿੱਚੋਂ ਚੁਣੋ",
-                btnCamera: "ਕੈਮਰਾ ਖੋਲ੍ਹੋ", btnGallery: "ਫੋਟੋ ਚੁਣੋ",
-                analyzeBtn: "🔍 ਤੁਰੰਤ ਬਿਮਾਰੀ ਪਛਾਣੋ",
-                loadingTitle: "ਫੋਟੋ ਨੂੰ ਹਲਕਾ ਕਰਕੇ ਜਾਂਚ ਕਰ ਰਹੇ ਹਾਂ...",
-                loadingSub: "ਹੌਲੀ ਨੈੱਟ 'ਤੇ ਵੀ ਤੇਜ਼ ਕੰਮ ਕਰਨ ਲਈ ਡਾਟਾ ਕੰਪਰੈੱਸ ਕੀਤਾ ਗਿਆ ਹੈ"
-            },
-            sa: {
-                name: "Sanskrit", locale: "hi-IN",
-                scanHeading: "सस्यस्य परीक्षणं कुरुत",
-                scanSub: "रोगग्रस्तस्य पर्णस्य पादपस्य वा स्पष्टं चित्रं गृह्णातु चिनोतु वा",
-                btnCamera: "चित्रग्राहकम् उद्घाटयतु", btnGallery: "चित्रं चिनोतु",
-                analyzeBtn: "🔍 शीघ्रं रोगं जानातु",
-                loadingTitle: "चित्रं लघुकृत्य परीक्षणं प्रचलति...",
-                loadingSub: "मन्दजालक्रमेऽपि शीघ्रकार्याय दत्तांशः न्यूनीकृतः"
-            },
-            sat: {
-                name: "Santali", locale: "hi-IN",
-                scanHeading: "ᱪᱟᱥ ᱵᱤᱰᱟᱹᱣ ᱢᱮ",
-                scanSub: "ᱨᱩᱣᱟᱹ ᱥᱟᱠᱟᱢ ᱥᱮ ᱫᱟᱨᱮ ᱨᱮᱱᱟᱜ ᱥᱟᱯᱷᱟ ᱯᱷᱚᱴᱚ ᱨᱟᱠᱟᱵ ᱢᱮ ᱥᱮ ᱜᱮᱞᱮᱨᱤ ᱠᱷᱚᱱ ᱵᱟᱪᱷᱟᱣ ᱢᱮ",
-                btnCamera: "ᱠᱮᱢᱮᱨᱟ ᱡᱷᱤᱡᱽ ᱢᱮ", btnGallery: "ᱯᱷᱚᱴᱚ ᱵᱟᱪᱷᱟᱣ ᱢᱮ",
-                analyzeBtn: "🔍 ᱞᱚᱜᱚᱱ ᱨᱩᱣᱟᱹ ᱩᱨᱩᱢ ᱢᱮ",
-                loadingTitle: "ᱯᱷᱚᱴᱚ ᱨᱟᱣᱟᱞ ᱠᱟᱛᱮ ᱵᱤᱰᱟᱹᱣ ᱦᱩᱭᱩᱜ ᱠᱟᱱᱟ...",
-                loadingSub: "ᱵᱟᱹᱭ ᱱᱮᱴ ᱨᱮᱦᱚᱸ ᱞᱚᱜᱚᱱ ᱠᱟᱹᱢᱤ ᱞᱟᱹᱜᱤᱫ ᱰᱟᱴᱟ ᱠᱚᱢ ᱟᱠᱟᱱᱟ"
-            },
-            sd: {
-                name: "Sindhi", locale: "ur-IN",
-                scanHeading: "فصل جي چڪاس ڪريو",
-                scanSub: "بيمار پن يا ٻوٽي جو صاف فوٽو ڪڍو يا گيلري مان چونڊيو",
-                btnCamera: "ڪئميرا کوليو", btnGallery: "فوٽو چونڊيو",
-                analyzeBtn: "🔍 فوري طور بيماري سڃاڻو",
-                loadingTitle: "فوٽو هلڪو ڪري جاچ ڪئي پئي وڃي...",
-                loadingSub: "سست نيٽ تي به تيز ڪم ڪرڻ لاءِ ڊيٽا گهٽايو ويو آهي"
-            },
-            ta: {
-                name: "Tamil", locale: "ta-IN",
-                scanHeading: "பயிரை பரிசோதிக்கவும்",
-                scanSub: "நோயுற்ற இலை அல்லது செடியின் தெளிவான புகைப்படத்தை எடுக்கவும்",
-                btnCamera: "கேமராவைத் திற", btnGallery: "படத்தைத் தேர்ந்தெடு",
-                analyzeBtn: "🔍 உடனடியாக நோயைக் கண்டறியவும்",
-                loadingTitle: "புகைப்படத்தைச் சுருக்கி ஆய்வு செய்கிறோம்...",
-                loadingSub: "மெதுவான இணையத்திலும் விரைவாகச் செயல்பட தரவு குறைக்கப்பட்டுள்ளது"
-            },
-            te: {
-                name: "Telugu", locale: "te-IN",
-                scanHeading: "పంటను పరీక్షించండి",
-                scanSub: "తెగులు సోకిన ఆకు లేదా మొక్క యొక్క స్పష్టమైన ఫోటో తీయండి",
-                btnCamera: "కెమెరా తెరవండి", btnGallery: "ఫోటో ఎంచుకోండి",
-                analyzeBtn: "🔍 వెంటనే వ్యాధిని గుర్తించండి",
-                loadingTitle: "ఫోటోను తగ్గించి పరీక్షిస్తున్నాము...",
-                loadingSub: "నెమ్మదిగా ఉండే నెట్‌లో కూడా వేగంగా పనిచేయడానికి డేటా తగ్గించబడింది"
-            },
-            ur: {
-                name: "Urdu", locale: "ur-IN",
-                scanHeading: "فصل کی جانچ کریں",
-                scanSub: "بیمار پتے یا پودے کی صاف تصویر کھینچیں یا گیلری سے منتخب کریں",
-                btnCamera: "کیمرہ کھولیں", btnGallery: "تصویر منتخب کریں",
-                analyzeBtn: "🔍 فوری طور پر بیماری پہچانیں",
-                loadingTitle: "تصویر کو ہلکا کرکے جانچ کی جا رہی ہے...",
-                loadingSub: "سلو نیٹ پر بھی تیز کام کرنے کے لیے ڈیٹا کم کیا گیا ہے"
-            }
+            hi: { name: "Hindi", locale: "hi-IN", scanHeading: "पौधे की जाँच करें", scanSub: "रोगग्रस्त पत्ती या पौधे की साफ फोटो खींचें या गैलरी से चुनें", btnCamera: "कैमरा खोलें", btnGallery: "फोटो चुनें", analyzeBtn: "🔍 तुरंत बीमारी पहचानें", loadingTitle: "फोटो को हल्का करके जाँच रहे हैं...", loadingSub: "स्लो नेट पर भी तेज़ काम करने के लिए डेटा कंप्रेस किया गया है" },
+            en: { name: "English", locale: "en-IN", scanHeading: "Scan Your Crop", scanSub: "Take a clear photo of the affected leaf or choose from gallery", btnCamera: "Open Camera", btnGallery: "Choose Photo", analyzeBtn: "🔍 Diagnose Disease Now", loadingTitle: "Compressing & Analyzing Crop...", loadingSub: "Ultra-lite mode active for fast results on slow internet" },
+            as: { name: "Assamese", locale: "as-IN", scanHeading: "শস্য পৰীক্ষা কৰক", scanSub: "বেমাৰী পাত বা গছৰ স্পষ্ট ফটো তোলক বা গেলাৰীৰ পৰা বাছক", btnCamera: "কেমেৰা খোলক", btnGallery: "ফটো বাছক", analyzeBtn: "🔍 লগে লগে বেমাৰ চিনাক্ত কৰক", loadingTitle: "ফটো সৰু কৰি পৰীক্ষা কৰি থকা হৈছে...", loadingSub: "কম ইণ্টাৰনেটতো দ্ৰুত কাম কৰিবলৈ ডাটা কম কৰা হৈছে" },
+            bn: { name: "Bengali", locale: "bn-IN", scanHeading: "ফসল পরীক্ষা করুন", scanSub: "আক্রান্ত পাতা বা গাছের পরিষ্কার ছবি তুলুন বা গ্যালারি থেকে বেছে নিন", btnCamera: "ক্যামেরা খুলুন", btnGallery: "ছবি বাছুন", analyzeBtn: "🔍 এখনই রোগ শনাক্ত করুন", loadingTitle: "ছবি হালকা করে পরীক্ষা করা হচ্ছে...", loadingSub: "ধীরগতির নেটে দ্রুত কাজের জন্য ডেটা কমপ্রেস করা হয়েছে" },
+            brx: { name: "Bodo", locale: "hi-IN", scanHeading: "फसलखौ नायबिजिर", scanSub: "बेमार नांनाय बिलाइ एबा लाइफांनि रोखा सावगारि खेब एबा गेलेरीनिफ्राय सायख", btnCamera: "केमेरा खेव", btnGallery: "सावगारि सायख", analyzeBtn: "🔍 थाबैनो बेमार सिनायथि", loadingTitle: "सावगारिखौ रेजें खालामना नायबिजिरगासिनो दं...", loadingSub: "लासे नेटआवबो गोख्रै खामानि मावनो थाखाय डाटा खमायनाय जादों" },
+            doi: { name: "Dogri", locale: "hi-IN", scanHeading: "फसल दी जांच करो", scanSub: "बमार पत्ते जां बूटे दी साफ फोटो खिच्चो जां गैलरी चा चुनो", btnCamera: "कैमरा खोह्‌ल्लो", btnGallery: "फोटो चुनो", analyzeBtn: "🔍 फौरन बमारी पन्छानो", loadingTitle: "फोटो गी हल्का करियै जांचेआ जा करदा ऐ...", loadingSub: "स्लो नेट पर बी तेज कम्म करने आस्तै डेटा घट्ट कीता गेआ ऐ" },
+            gu: { name: "Gujarati", locale: "gu-IN", scanHeading: "પાકની તપાસ કરો", scanSub: "રોગિષ્ઠ પાંદડા અથવા છોડનો સ્પષ્ટ ફોટો પાડો અથવા ગેલેરીમાંથી પસંદ કરો", btnCamera: "કેમેરા ખોલો", btnGallery: "ફોટો પસંદ કરો", analyzeBtn: "🔍 તરત જ રોગ ઓળખો", loadingTitle: "ફોટો હળવો કરીને તપાસ થઈ રહી છે...", loadingSub: "ધીમા નેટ પર પણ ઝડપી કામ કરવા માટે ડેટા ઓછો કરાયો છે" },
+            kn: { name: "Kannada", locale: "kn-IN", scanHeading: "ಬೆಳೆಯನ್ನು ಪರೀಕ್ಷಿಸಿ", scanSub: "ರೋಗಪೀಡಿತ ಎಲೆ ಅಥವಾ ಸಸ್ಯದ ಸ್ಪಷ್ಟ ಫೋಟೋ ತೆಗೆಯಿರಿ ಅಥವಾ ಗ್ಯಾಲರಿಯಿಂದ ಆರಿಸಿ", btnCamera: "ಕ್ಯಾಮೆರಾ ತೆರೆಯಿರಿ", btnGallery: "ಫೋಟೋ ಆರಿಸಿ", analyzeBtn: "🔍 ತಕ್ಷಣ ರೋಗವನ್ನು ಪತ್ತೆಹಚ್ಚಿ", loadingTitle: "ಫೋಟೋವನ್ನು ಚಿಕ್ಕದಾಗಿಸಿ ಪರೀಕ್ಷಿಸಲಾಗುತ್ತಿದೆ...", loadingSub: "ನಿಧಾನಗತಿಯ ನೆಟ್‌ನಲ್ಲಿಯೂ ವೇಗವಾಗಿ ಕೆಲಸ ಮಾಡಲು ಡೇಟಾ ಕಡಿಮೆ ಮಾಡಲಾಗಿದೆ" },
+            ks: { name: "Kashmiri", locale: "ur-IN", scanHeading: "فصلچ جانچ کٔریو", scanSub: "بیمار پنہٕ یا کلہٕ ہنز صاف فوٹو تلیو یا گیلری منز ژٲریو", btnCamera: "کیمرہ کھولیو", btnGallery: "فوٹو ژٲریو", analyzeBtn: "🔍 فورن بیماری پہچانیو", loadingTitle: "فوٹو ہلکہٕ کٔرتھ جانچ گژھان چھِ...", loadingSub: "سلو نیٹ پیٹھ تہِ تیز کٲم کرنہٕ خاطرٕ ڈیٹا کم کرنہٕ آو" },
+            kok: { name: "Konkani", locale: "kok-IN", scanHeading: "पिकाची तपासणी करात", scanSub: "रोग जाल्ल्या पानाचो वा झाडाचो स्पष्ट फोटो काडात वा गॅलरींतल्यान वेंचात", btnCamera: "कॅमेरा उगडात", btnGallery: "फोटो वेंचात", analyzeBtn: "🔍 रोखडोच रोग वळखात", loadingTitle: "फोटो ल्हान करून तपासणी चालू आसा...", loadingSub: "ल्हव नेटार लेगीत वेगान काम करपाक डेटा उणो केला" },
+            mai: { name: "Maithili", locale: "hi-IN", scanHeading: "फसलक जाँच करू", scanSub: "रोग लागल पात वा गाछक साफ फोटो खींचू वा गैलरी सँ चुनू", btnCamera: "कैमरा खोलू", btnGallery: "फोटो चुनू", analyzeBtn: "🔍 तुरन्त बीमारी पहचानू", loadingTitle: "फोटो केँ हल्का कऽ के जाँच कएल जा रहल अछि...", loadingSub: "धीमा नेट पर सेहो तेज काज करबाक लेल डेटा कम कएल गेल अछि" },
+            ml: { name: "Malayalam", locale: "ml-IN", scanHeading: "വിള പരിശോധിക്കുക", scanSub: "രോഗം ബാധിച്ച ഇലയുടെയോ ചെടിയുടെയോ വ്യക്തമായ ഫോട്ടോ എടുക്കുക", btnCamera: "ക്യാമറ തുറക്കുക", btnGallery: "ഫോട്ടോ തിരഞ്ഞെടുക്കുക", analyzeBtn: "🔍 ഉടൻ രോഗം തിരിച്ചറിയുക", loadingTitle: "ഫോട്ടോ ചെറുതാക്കി പരിശോധിക്കുന്നു...", loadingSub: "വേഗത കുറഞ്ഞ നെറ്റിലും വേഗത്തിൽ പ്രവർത്തിക്കാൻ ഡാറ്റ കുറച്ചിരിക്കുന്നു" },
+            mni: { name: "Manipuri", locale: "bn-IN", scanHeading: "মহৈ-মরোং য়েংশিল্লু", scanSub: "লায়না নাবা পাম্বী নত্ত্রগা মনাগী ময়েক শেংবা ফোটো নম্বু নত্ত্রগা গ্যালরীদগী খল্লু", btnCamera: "ক্যামেরা হাংদোকউ", btnGallery: "ফোটো খল্লু", analyzeBtn: "🔍 খুদক্তা লায়না মশক খঙদোকউ", loadingTitle: "ফোটো পীকথোকহল্লগা য়েংশিল্লি...", loadingSub: "তপ্পা নেটতসু য়াংনা থবক তৌনবা ডাটা হন্থহল্লে" },
+            mr: { name: "Marathi", locale: "mr-IN", scanHeading: "पिकाची तपासणी करा", scanSub: "रोगग्रस्त पानाचा किंवा रोपाचा स्पष्ट फोटो काढा किंवा गॅलरीतून निवडा", btnCamera: "कॅमेरा उघडा", btnGallery: "फोटो निवडा", analyzeBtn: "🔍 लगेच रोग ओळखा", loadingTitle: "फोटो हलका करून तपासत आहोत...", loadingSub: "स्लो नेटवरही जलद काम करण्यासाठी डेटा कॉम्प्रेस केला आहे" },
+            ne: { name: "Nepali", locale: "ne-IN", scanHeading: "बालीको जाँच गर्नुहोस्", scanSub: "रोग लागेको पात वा बिरुवाको स्पष्ट फोटो खिच्नुहोस् वा ग्यालेरीबाट छान्नुहोस्", btnCamera: "क्यामेरा खोल्नुहोस्", btnGallery: "फोटो छान्नुहोस्", analyzeBtn: "🔍 तुरुन्तै रोग पहिचान गर्नुहोस्", loadingTitle: "फोटो सानो बनाएर जाँच गरिँदैछ...", loadingSub: "सुस्त नेटमा पनि छिटो काम गर्न डेटा कम गरिएको छ" },
+            or: { name: "Odia", locale: "or-IN", scanHeading: "ଫସଲ ପରୀକ୍ଷା କରନ୍ତୁ", scanSub: "ରୋଗାକ୍ରାନ୍ତ ପତ୍ର କିମ୍ବା ଗଛର ସ୍ପଷ୍ଟ ଫଟୋ ଉଠାନ୍ତୁ କିମ୍ବା ଗ୍ୟାଲେରୀରୁ ବାଛନ୍ତୁ", btnCamera: "କ୍ୟାମେରା ଖୋଲନ୍ତୁ", btnGallery: "ଫଟୋ ବାଛନ୍ତୁ", analyzeBtn: "🔍 ତୁରନ୍ତ ରୋଗ ଚିହ୍ନଟ କରନ୍ତୁ", loadingTitle: "ଫଟୋକୁ ହାଲୁକା କରି ଯାଞ୍ଚ କରାଯାଉଛି...", loadingSub: "ଧୀର ନେଟରେ ମଧ୍ୟ ଦ୍ରୁତ କାମ କରିବା ପାଇଁ ଡାଟା କମ୍ କରାଯାଇଛି" },
+            pa: { name: "Punjabi", locale: "pa-IN", scanHeading: "ਫਸਲ ਦੀ ਜਾਂਚ ਕਰੋ", scanSub: "ਬਿਮਾਰ ਪੱਤੇ ਜਾਂ ਪੌਦੇ ਦੀ ਸਾਫ਼ ਫੋਟੋ ਖਿੱਚੋ ਜਾਂ ਗੈਲਰੀ ਵਿੱਚੋਂ ਚੁਣੋ", btnCamera: "ਕੈਮਰਾ ਖੋਲ੍ਹੋ", btnGallery: "ਫੋਟੋ ਚੁਣੋ", analyzeBtn: "🔍 ਤੁਰੰਤ ਬਿਮਾਰੀ ਪਛਾਣੋ", loadingTitle: "ਫੋਟੋ ਨੂੰ ਹਲਕਾ ਕਰਕੇ ਜਾਂਚ ਕਰ ਰਹੇ ਹਾਂ...", loadingSub: "ਹੌਲੀ ਨੈੱਟ 'ਤੇ ਵੀ ਤੇਜ਼ ਕੰਮ ਕਰਨ ਲਈ ਡਾਟਾ ਕੰਪਰੈੱਸ ਕੀਤਾ ਗਿਆ ਹੈ" },
+            sa: { name: "Sanskrit", locale: "hi-IN", scanHeading: "सस्यस्य परीक्षणं कुरुत", scanSub: "रोगग्रस्तस्य पर्णस्य पादपस्य वा स्पष्टं चित्रं गृह्णातु चिनोतु वा", btnCamera: "चित्रग्राहकम् उद्घाटयतु", btnGallery: "चित्रं चिनोतु", analyzeBtn: "🔍 शीघ्रं रोगं जानातु", loadingTitle: "चित्रं लघुकृत्य परीक्षणं प्रचलति...", loadingSub: "मन्दजालक्रमेऽपि शीघ्रकार्याय दत्तांशः न्यूनीकृतः" },
+            sat: { name: "Santali", locale: "hi-IN", scanHeading: "ᱪᱟᱥ ᱵᱤᱰᱟᱹᱣ ᱢᱮ", scanSub: "ᱨᱩᱣᱟᱹ ᱥᱟᱠᱟᱢ ᱥᱮ ᱫᱟᱨᱮ ᱨᱮᱱᱟᱜ ᱥᱟᱯᱷᱟ ᱯᱷᱚᱴᱚ ᱨᱟᱠᱟᱵ ᱢᱮ ᱥᱮ ᱜᱮᱞᱮᱨᱤ ᱠᱷᱚᱱ ᱵᱟᱪᱷᱟᱣ ᱢᱮ", btnCamera: "ᱠᱮᱢᱮᱨᱟ ᱡᱷᱤᱡᱽ ᱢᱮ", btnGallery: "ᱯᱷᱚᱴᱚ ᱵᱟᱪᱷᱟᱣ ᱢᱮ", analyzeBtn: "🔍 ᱞᱚᱜᱚᱱ ᱨᱩᱣᱟᱹ ᱩᱨᱩᱢ ᱢᱮ", loadingTitle: "ᱯᱷᱚᱴᱚ ᱨᱟᱣᱟᱞ ᱠᱟᱛᱮ ᱵᱤᱰᱟᱹᱣ ᱦᱩᱭᱩᱜ ᱠᱟᱱᱟ...", loadingSub: "ᱵᱟᱹᱭ ᱱᱮᱴ ᱨᱮᱦᱚᱸ ᱞᱚᱜᱚᱱ ᱠᱟᱹᱢᱤ ᱞᱟᱹᱜᱤᱫ ᱰᱟᱴᱟ ᱠᱚᱢ ᱟᱠᱟᱱᱟ" },
+            sd: { name: "Sindhi", locale: "ur-IN", scanHeading: "فصل جي چڪاس ڪريو", scanSub: "بيمار پن يا ٻوٽي جو صاف فوٽو ڪڍو يا گيلري مان چونڊيو", btnCamera: "ڪئميرا کوليو", btnGallery: "فوٽو چونڊيو", analyzeBtn: "🔍 فوري طور بيماري سڃاڻو", loadingTitle: "فوٽو هلڪو ڪري جاچ ڪئي پئي وڃي...", loadingSub: "سست نيٽ تي به تيز ڪم ڪرڻ لاءِ ڊيٽا گهٽايو ويو آهي" },
+            ta: { name: "Tamil", locale: "ta-IN", scanHeading: "பயிரை பரிசோதிக்கவும்", scanSub: "நோயுற்ற இலை அல்லது செடியின் தெளிவான புகைப்படத்தை எடுக்கவும்", btnCamera: "கேமராவைத் திற", btnGallery: "படத்தைத் தேர்ந்தெடு", analyzeBtn: "🔍 உடனடியாக நோயைக் கண்டறியவும்", loadingTitle: "புகைப்படத்தைச் சுருக்கி ஆய்வு செய்கிறோம்...", loadingSub: "மெதுவான இணையத்திலும் விரைவாகச் செயல்பட தரவு குறைக்கப்பட்டுள்ளது" },
+            te: { name: "Telugu", locale: "te-IN", scanHeading: "పంటను పరీక్షించండి", scanSub: "తెగులు సోకిన ఆకు లేదా మొక్క యొక్క స్పష్టమైన ఫోటో తీయండి", btnCamera: "కెమెరా తెరవండి", btnGallery: "ఫోటో ఎంచుకోండి", analyzeBtn: "🔍 వెంటనే వ్యాధిని గుర్తించండి", loadingTitle: "ఫోటోను తగ్గించి పరీక్షిస్తున్నాము...", loadingSub: "నెమ్మదిగా ఉండే నెట్‌లో కూడా వేగంగా పనిచేయడానికి డేటా తగ్గించబడింది" },
+            ur: { name: "Urdu", locale: "ur-IN", scanHeading: "فصل کی جانچ کریں", scanSub: "بیمار پتے یا پودے کی صاف تصویر کھینچیں یا گیلری سے منتخب کریں", btnCamera: "کیمرہ کھولیں", btnGallery: "تصویر منتخب کریں", analyzeBtn: "🔍 فوری طور پر بیماری پہچانیں", loadingTitle: "تصویر کو ہلکا کرکے جانچ کی جا رہی ہے...", loadingSub: "سلو نیٹ پر بھی تیز کام کرنے کے لیے ڈیٹا کم کیا گیا ہے" }
         };
 
-        // Load saved offline history on startup
         window.onload = function() {
             renderHistory();
             calculateSpray();
@@ -415,7 +405,7 @@
 
         function changeLanguage() {
             currentLang = document.getElementById('langSelect').value;
-            const t = translations[currentLang];
+            const t = translations[currentLang] || translations.hi;
             document.getElementById('scanHeading').innerText = t.scanHeading;
             document.getElementById('scanSub').innerText = t.scanSub;
             document.getElementById('btnCamera').innerText = t.btnCamera;
@@ -424,3 +414,361 @@
             document.getElementById('loadingTitle').innerText = t.loadingTitle;
             document.getElementById('loadingSub').innerText = t.loadingSub;
         }
+
+        // --- Ultra-Lite Image Compression Engine ---
+        function handleImageSelect(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const MAX_SIZE = 512;
+                    let width = img.width;
+                    let height = img.height;
+
+                    if (width > height) {
+                        if (width > MAX_SIZE) {
+                            height *= MAX_SIZE / width;
+                            width = MAX_SIZE;
+                        }
+                    } else {
+                        if (height > MAX_SIZE) {
+                            width *= MAX_SIZE / height;
+                            height = MAX_SIZE;
+                        }
+                    }
+
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+
+                    const dataUrl = canvas.toDataURL('image/jpeg', 0.65);
+                    compressedBase64 = dataUrl.split(',')[1];
+
+                    const originalKB = Math.round(file.size / 1024);
+                    const compressedKB = Math.round((compressedBase64.length * 3 / 4) / 1024);
+                    const savedPct = Math.max(10, Math.min(98, Math.round(((originalKB - compressedKB) / Math.max(originalKB, 1)) * 100)));
+
+                    document.getElementById('imagePreview').src = dataUrl;
+                    document.getElementById('compressionBadge').innerText = `डेटा बचाया: ${savedPct}% (${compressedKB} KB)`;
+                    
+                    document.getElementById('uploadPromptArea').classList.add('hidden');
+                    document.getElementById('previewContainer').classList.remove('hidden');
+                    document.getElementById('analyzeBtn').classList.remove('hidden');
+                    document.getElementById('resultSection').classList.add('hidden');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function resetApp() {
+            compressedBase64 = "";
+            document.getElementById('cameraInput').value = "";
+            document.getElementById('galleryInput').value = "";
+            document.getElementById('uploadPromptArea').classList.remove('hidden');
+            document.getElementById('previewContainer').classList.add('hidden');
+            document.getElementById('analyzeBtn').classList.add('hidden');
+            document.getElementById('resultSection').classList.add('hidden');
+            if (window.speechSynthesis) window.speechSynthesis.cancel();
+        }
+
+        async function fetchWithRetry(url, options, retries = 3, delay = 1000) {
+            for (let i = 0; i < retries; i++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (!response.ok) throw new Error(`HTTP error: ${response.status}`);
+                    return await response.json();
+                } catch (err) {
+                    if (i === retries - 1) throw err;
+                    await new Promise(res => setTimeout(res, delay * Math.pow(2, i)));
+                }
+            }
+        }
+
+        // --- AI Crop Diagnosis ---
+        async function analyzeCrop() {
+            if (!compressedBase64) {
+                showToast("कृपया पहले पौधे की फोटो चुनें या खींचें।");
+                return;
+            }
+
+            const apiKey = getActiveApiKey();
+            if (!apiKey) {
+                showToast("कृपया पहले ऊपर गियर (⚙️) आइकन दबाकर API Key डालें!");
+                openSettings();
+                return;
+            }
+
+            document.getElementById('analyzeBtn').classList.add('hidden');
+            document.getElementById('loadingCard').classList.remove('hidden');
+            document.getElementById('resultSection').classList.add('hidden');
+
+            const targetLang = (translations[currentLang] && translations[currentLang].name) || "Hindi";
+
+            const prompt = `You are an expert Indian agricultural scientist and plant pathologist (better than Plantix). Analyze this plant/leaf image carefully. Identify the exact plant/crop, check if it has any disease, pest, or nutrient deficiency, and provide practical, affordable Indian farming solutions (both organic/desi and chemical). Respond strictly in ${targetLang} language using simple farmer-friendly words.`;
+
+            const payload = {
+                contents: [{
+                    role: "user",
+                    parts: [
+                        { text: prompt },
+                        {
+                            inlineData: {
+                                mimeType: "image/jpeg",
+                                data: compressedBase64
+                            }
+                        }
+                    ]
+                }],
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: {
+                        type: "OBJECT",
+                        properties: {
+                            plantName: { type: "STRING" },
+                            scientificName: { type: "STRING" },
+                            isHealthy: { type: "BOOLEAN" },
+                            diseaseName: { type: "STRING" },
+                            severity: { type: "STRING" },
+                            symptoms: { type: "STRING" },
+                            organicTreatment: { type: "STRING" },
+                            chemicalName: { type: "STRING" },
+                            dosage: { type: "STRING" },
+                            estimatedCost: { type: "STRING" },
+                            preventionTips: { type: "STRING" }
+                        },
+                        required: ["plantName", "scientificName", "isHealthy", "diseaseName", "severity", "symptoms", "organicTreatment", "chemicalName", "dosage", "estimatedCost", "preventionTips"]
+                    }
+                }
+            };
+
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+
+            try {
+                const result = await fetchWithRetry(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (!rawText) throw new Error("Empty AI response");
+
+                const data = JSON.parse(rawText);
+                currentDiagnosis = data;
+                displayResults(data);
+                saveToHistory(data);
+
+            } catch (error) {
+                showToast("जाँच विफल रही। कृपया अपनी API Key या इंटरनेट कनेक्शन जाँचें।");
+                document.getElementById('analyzeBtn').classList.remove('hidden');
+            } finally {
+                document.getElementById('loadingCard').classList.add('hidden');
+            }
+        }
+
+        function displayResults(data) {
+            document.getElementById('resPlantName').innerText = data.plantName;
+            document.getElementById('resScientificName').innerText = data.scientificName;
+            document.getElementById('resDiseaseName').innerText = data.diseaseName;
+            document.getElementById('resSeverity').innerText = data.severity;
+            document.getElementById('resSymptoms').innerText = data.symptoms;
+            
+            document.getElementById('resOrganic').innerText = data.organicTreatment;
+            document.getElementById('resChemicalName').innerText = data.chemicalName;
+            document.getElementById('resDosage').innerText = data.dosage;
+            document.getElementById('resCost').innerText = data.estimatedCost;
+            document.getElementById('resPrevention').innerText = data.preventionTips;
+
+            const diseaseBox = document.getElementById('diseaseBox');
+            const sevBadge = document.getElementById('resSeverity');
+            if (data.isHealthy) {
+                diseaseBox.className = "p-3 rounded-2xl bg-emerald-50 border border-emerald-200";
+                sevBadge.className = "text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-600 text-white";
+                document.getElementById('resDiseaseName').className = "text-lg font-extrabold text-emerald-900 mt-0.5";
+            } else {
+                diseaseBox.className = "p-3 rounded-2xl bg-red-50 border border-red-200";
+                sevBadge.className = "text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-red-600 text-white";
+                document.getElementById('resDiseaseName').className = "text-lg font-extrabold text-red-900 mt-0.5";
+            }
+
+            switchTab('organic');
+            document.getElementById('followUpAnswer').classList.add('hidden');
+            document.getElementById('resultSection').classList.remove('hidden');
+            document.getElementById('resultSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function switchTab(tabName) {
+            const tabs = ['Organic', 'Chemical', 'Prevent'];
+            tabs.forEach(t => {
+                const btn = document.getElementById('tab' + t);
+                const content = document.getElementById('content' + t);
+                if (t.toLowerCase() === tabName) {
+                    btn.className = "py-2 text-xs font-extrabold rounded-xl bg-green-600 text-white shadow-sm transition";
+                    content.classList.remove('hidden');
+                } else {
+                    btn.className = "py-2 text-xs font-bold rounded-xl text-slate-600 hover:bg-white transition";
+                    content.classList.add('hidden');
+                }
+            });
+        }
+
+        function toggleSpeech() {
+            if (!currentDiagnosis) return;
+            if (!('speechSynthesis' in window)) {
+                showToast("आपके फोन में बोलकर सुनाने की सुविधा उपलब्ध नहीं है।");
+                return;
+            }
+
+            if (isSpeaking) {
+                window.speechSynthesis.cancel();
+                isSpeaking = false;
+                document.getElementById('speakBtn').classList.remove('pulse-active');
+                return;
+            }
+
+            const textToRead = `${currentDiagnosis.plantName}. ${currentDiagnosis.diseaseName}. ${currentDiagnosis.symptoms}. ${currentDiagnosis.organicTreatment}. ${currentDiagnosis.chemicalName}, ${currentDiagnosis.dosage}.`;
+            const utterance = new SpeechSynthesisUtterance(textToRead);
+            
+            utterance.lang = (translations[currentLang] && translations[currentLang].locale) || 'hi-IN';
+            utterance.rate = 0.92;
+
+            utterance.onend = () => {
+                isSpeaking = false;
+                document.getElementById('speakBtn').classList.remove('pulse-active');
+            };
+
+            isSpeaking = true;
+            document.getElementById('speakBtn').classList.add('pulse-active');
+            window.speechSynthesis.speak(utterance);
+        }
+
+        async function askFollowUp() {
+            const qInput = document.getElementById('followUpInput');
+            const question = qInput.value.trim();
+            if (!question || !currentDiagnosis) return;
+
+            const apiKey = getActiveApiKey();
+            if (!apiKey) {
+                openSettings();
+                return;
+            }
+
+            const askBtn = document.getElementById('askBtn');
+            const ansBox = document.getElementById('followUpAnswer');
+            
+            askBtn.disabled = true;
+            askBtn.innerText = "...";
+            ansBox.classList.remove('hidden');
+            ansBox.innerText = "डॉक्टर जवाब लिख रहे हैं...";
+
+            const targetLang = (translations[currentLang] && translations[currentLang].name) || "Hindi";
+            const prompt = `Context: Farmer scanned ${currentDiagnosis.plantName} which has ${currentDiagnosis.diseaseName}. Farmer asks: "${question}". Give a very short, practical, 2-sentence answer in ${targetLang} for an Indian farmer.`;
+
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+
+            try {
+                const result = await fetchWithRetry(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+                });
+                const answer = result?.candidates?.[0]?.content?.parts?.[0]?.text || "माफ़ करें, उत्तर नहीं मिल पाया।";
+                ansBox.innerText = "👨‍🌾 सलाह: " + answer;
+                qInput.value = "";
+            } catch (e) {
+                ansBox.innerText = "नेटवर्क त्रुटि। कृपया फिर से पूछें।";
+            } finally {
+                askBtn.disabled = false;
+                askBtn.innerText = "पूछें";
+            }
+        }
+
+        function saveToHistory(data) {
+            try {
+                let history = JSON.parse(localStorage.getItem('kisan_ai_history') || '[]');
+                history.unshift({
+                    plantName: data.plantName,
+                    diseaseName: data.diseaseName,
+                    date: new Date().toLocaleDateString('hi-IN'),
+                    fullData: data
+                });
+                if (history.length > 5) history = history.slice(0, 5);
+                localStorage.setItem('kisan_ai_history', JSON.stringify(history));
+                renderHistory();
+            } catch (e) {}
+        }
+
+        function renderHistory() {
+            const list = document.getElementById('historyList');
+            const history = JSON.parse(localStorage.getItem('kisan_ai_history') || '[]');
+            if (history.length === 0) {
+                list.innerHTML = '<p>अभी तक कोई जाँच नहीं की गई है।</p>';
+                return;
+            }
+            list.innerHTML = history.map((item, idx) => `
+                <div onclick="loadHistoryItem(${idx})" class="flex justify-between items-center p-2.5 bg-slate-50 hover:bg-green-50 rounded-xl border border-slate-200 cursor-pointer">
+                    <div>
+                        <p class="font-bold text-slate-800">${item.plantName} - <span class="text-red-600">${item.diseaseName}</span></p>
+                        <p class="text-[10px] text-slate-400">${item.date} (ऑफ़लाइन सेव)</p>
+                    </div>
+                    <span class="text-green-700 font-bold text-xs">देखें →</span>
+                </div>
+            `).join('');
+        }
+
+        function loadHistoryItem(index) {
+            const history = JSON.parse(localStorage.getItem('kisan_ai_history') || '[]');
+            if (history[index]) {
+                currentDiagnosis = history[index].fullData;
+                displayResults(currentDiagnosis);
+            }
+        }
+
+        function clearHistory() {
+            localStorage.removeItem('kisan_ai_history');
+            renderHistory();
+            showToast("पुरानी जाँच सूची साफ़ कर दी गई।");
+        }
+
+        function openCalculator() {
+            document.getElementById('calcModal').classList.remove('hidden');
+        }
+        function closeCalculator() {
+            document.getElementById('calcModal').classList.add('hidden');
+        }
+        function calculateSpray() {
+            const acres = parseFloat(document.getElementById('acreInput').value) || 1;
+            const pump = parseFloat(document.getElementById('pumpSize').value) || 16;
+            const totalWater = Math.round(acres * 150);
+            const totalPumps = (totalWater / pump).toFixed(1);
+            document.getElementById('calcWater').innerText = `${totalWater} लीटर`;
+            document.getElementById('calcPumps').innerText = `${totalPumps} पंप`;
+        }
+
+        function openSettings() {
+            document.getElementById('customApiKeyInput').value = localStorage.getItem('kisan_ai_custom_key') || '';
+            document.getElementById('settingsModal').classList.remove('hidden');
+        }
+        function closeSettings() {
+            document.getElementById('settingsModal').classList.add('hidden');
+        }
+        function saveApiKey() {
+            const val = document.getElementById('customApiKeyInput').value.trim();
+            if (val) {
+                localStorage.setItem('kisan_ai_custom_key', val);
+                showToast("API Key सुरक्षित सेव हो गई!");
+            } else {
+                localStorage.removeItem('kisan_ai_custom_key');
+                showToast("API Key हटा दी गई।");
+            }
+            closeSettings();
+        }
+    </script>
+</body>
+</html>
