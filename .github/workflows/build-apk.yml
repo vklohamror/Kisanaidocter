@@ -17,14 +17,14 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Accept Android Licenses
+        run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
       - name: Build Signed APK
         run: |
           mkdir -p www
-          cp index.html www/
+          cp -f index.html www/ 2>/dev/null || cp -f Index.html www/index.html
           npm init -y
-          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npm install @capacitor/core@^6.0.0 @capacitor/cli@^6.0.0 @capacitor/android@^6.0.0
           npx cap init "KisanAI" "com.kisanai.doctor" --web-dir=www
           npx cap add android
           sed -i 's/<\/manifest>/<uses-permission android:name="android.permission.CAMERA" \/><uses-permission android:name="android.permission.INTERNET" \/><\/manifest>/' android/app/src/main/AndroidManifest.xml
