@@ -1,4 +1,4 @@
-name: Build Android APK
+name: Build Signed Release APK
 on:
   workflow_dispatch:
   push:
@@ -24,15 +24,34 @@ jobs:
           mkdir www && cp index.html www/
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android
-          npx cap init "KisanAI" "com.kisanai.doctor" --web-dir=www
+          npx cap init "KisanAI डॉक्टर" "com.kisanai.doctor" --web-dir=www
           npx cap add android
-          sed -i 's/<\/manifest>/<uses-permission android:name="android.permission.CAMERA" \/><\/manifest>/' android/app/src/main/AndroidManifest.xml
-          cd android && ./gradlew assembleDebug
-      - name: Publish APK to GitHub Release
+          
+          # Add Camera & Internet Permissions
+          sed -i 's/<\/manifest>/<uses-permission android:name="android.permission.CAMERA" \/><uses-permission android:name="android.permission.INTERNET" \/><\/manifest>/' android/app/src/main/AndroidManifest.xml
+          
+          # Set App Icon if icon.png exists
+          if [ -f "icon.png" ]; then
+            for dir in mipmap-mdpi mipmap-hdpi mipmap-xhdpi mipmap-xxhdpi mipmap-xxxhdpi; do
+              cp icon.png android/app/src/main/res/$dir/ic_launcher.png
+              cp icon.png android/app/src/main/res/$dir/ic_launcher_round.png
+            done
+          fi
+
+          # Generate Release Keystore & Build Release APK
+          keytool -genkey -v -keystore release.keystore -alias kisanai -keyalg RSA -keysize 2048 -validity 10000 -storepass kisan1234 -keypass kisan1234 -dname "CN=KisanAI, OU=Agri, O=KisanAI, L=India, S=HR, C=IN"
+          cd android && ./gradlew assembleRelease
+          
+          # Sign and Zipalign APK for Indus Appstore
+          BUILD_TOOLS=$(ls -d $ANDROID_HOME/build-tools/* | tail -n 1)
+          $BUILD_TOOLS/zipalign -v -p 4 app/build/outputs/apk/release/app-release-unsigned.apk app-release-aligned.apk
+          $BUILD_TOOLS/apksigner sign --ks ../release.keystore --ks-pass pass:kisan1234 --key-pass pass:kisan1234 --out ../KisanAI-Indus-Release.apk app-release-aligned.apk
+
+      - name: Publish Signed Release APK
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.${{ github.run_number }}
-          name: "KisanAI डॉक्टर App v1.0.${{ github.run_number }}"
-          files: android/app/build/outputs/apk/debug/app-debug.apk
+          tag_name: v2.0.${{ github.run_number }}
+          name: "KisanAI डॉक्टर (Indus Release) v2.0.${{ github.run_number }}"
+          files: KisanAI-Indus-Release.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
