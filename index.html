@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -48,31 +47,36 @@
 
     <!-- Top App Bar (100% Full Width Mobile Header) -->
     <header class="w-full bg-gradient-to-r from-green-700 to-emerald-600 text-white shadow-md sticky top-0 z-40">
-        <div class="w-full px-3.5 py-3 flex items-center justify-between">
-            <div class="flex items-center space-x-2.5">
+        <div class="w-full px-3 py-3 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
                 <div class="bg-white text-green-700 p-1.5 rounded-xl shadow-sm shrink-0">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
                     </svg>
                 </div>
                 <div>
-                    <h1 class="text-lg font-extrabold leading-tight tracking-wide">KisanAI डॉक्टर</h1>
-                    <p class="text-[11px] text-green-100 font-medium flex items-center">
-                        <span class="w-2 h-2 bg-lime-400 rounded-full mr-1.5 inline-block"></span>
+                    <h1 class="text-base sm:text-lg font-extrabold leading-tight tracking-wide">KisanAI डॉक्टर</h1>
+                    <p class="text-[10px] sm:text-[11px] text-green-100 font-medium flex items-center">
+                        <span class="w-2 h-2 bg-lime-400 rounded-full mr-1 inline-block"></span>
                         2G/स्लो नेट मोड चालू
                     </p>
                 </div>
             </div>
             
-            <!-- Language Selector & Settings -->
+            <!-- Share, Settings & Language Selector -->
             <div class="flex items-center space-x-1.5 shrink-0">
+                <button type="button" onclick="shareApp()" title="ऐप शेयर करें" class="bg-green-800/80 hover:bg-green-900 active:scale-95 text-white p-2 rounded-lg border border-green-500 cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path>
+                    </svg>
+                </button>
                 <button type="button" onclick="openSettings()" title="API सेटिंग्स" class="bg-green-800/80 hover:bg-green-900 active:scale-95 text-white p-2 rounded-lg border border-green-500 cursor-pointer">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
                         <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
                     </svg>
                 </button>
-                <select id="langSelect" onchange="changeLanguage()" class="bg-green-800/80 text-white text-xs font-bold py-2 px-2 rounded-lg border border-green-500 focus:outline-none max-w-[115px]">
+                <select id="langSelect" onchange="changeLanguage()" class="bg-green-800/80 text-white text-xs font-bold py-2 px-1.5 rounded-lg border border-green-500 focus:outline-none max-w-[100px]">
                     <option value="hi">हिंदी (Hindi)</option>
                     <option value="en">English</option>
                     <option value="as">অসমীয়া (Assamese)</option>
@@ -192,19 +196,27 @@
             
             <!-- Header Card: Plant Name & Health Status -->
             <div class="bg-white rounded-3xl p-4 shadow-md border-l-8 border-green-600 space-y-3">
-                <div class="flex justify-between items-start">
+                <div class="flex justify-between items-start gap-2">
                     <div>
                         <span class="text-[11px] font-bold uppercase tracking-wider text-green-700 bg-green-100 px-2.5 py-0.5 rounded-full">पहचाना गया पौधा</span>
                         <h2 id="resPlantName" class="text-xl font-extrabold text-slate-900 mt-1">--</h2>
                         <p id="resScientificName" class="text-xs text-slate-500 italic">--</p>
                     </div>
-                    <!-- Listen Audio Button -->
-                    <button type="button" id="speakBtn" onclick="toggleSpeech()" class="bg-blue-600 hover:bg-blue-700 text-white p-3 rounded-2xl shadow-md flex items-center space-x-1.5 transition">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path>
-                        </svg>
-                        <span class="text-xs font-bold">सुनें</span>
-                    </button>
+                    <!-- Action Buttons: Listen Audio & Share Report -->
+                    <div class="flex items-center space-x-1.5 shrink-0">
+                        <button type="button" id="speakBtn" onclick="toggleSpeech()" class="bg-blue-600 hover:bg-blue-700 active:scale-95 text-white px-3 py-2.5 rounded-2xl shadow-md flex items-center space-x-1 transition">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path>
+                            </svg>
+                            <span class="text-xs font-bold">सुनें</span>
+                        </button>
+                        <button type="button" onclick="shareDiagnosisReport()" class="bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white px-3 py-2.5 rounded-2xl shadow-md flex items-center space-x-1 transition">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path>
+                            </svg>
+                            <span class="text-xs font-bold">शेयर</span>
+                        </button>
+                    </div>
                 </div>
 
                 <!-- Disease & Severity Pill -->
@@ -387,7 +399,7 @@
             sat: { name: "Santali", locale: "hi-IN", scanHeading: "ᱪᱟᱥ ᱵᱤᱰᱟᱹᱣ ᱢᱮ", scanSub: "ᱨᱩᱣᱟᱹ ᱥᱟᱠᱟᱢ ᱥᱮ ᱫᱟᱨᱮ ᱨᱮᱱᱟᱜ ᱥᱟᱯᱷᱟ ᱯᱷᱚᱴᱚ ᱨᱟᱠᱟᱵ ᱢᱮ ᱥᱮ ᱜᱮᱞᱮᱨᱤ ᱠᱷᱚᱱ ᱵᱟᱪᱷᱟᱣ ᱢᱮ", btnCamera: "ᱠᱮᱢᱮᱨᱟ ᱡᱷᱤᱡᱽ ᱢᱮ", btnGallery: "ᱯᱷᱚᱴᱚ ᱵᱟᱪᱷᱟᱣ ᱢᱮ", analyzeBtn: "🔍 ᱞᱚᱜᱚᱱ ᱨᱩᱣᱟᱹ ᱩᱨᱩᱢ ᱢᱮ", loadingTitle: "ᱯᱷᱚᱴᱚ ᱨᱟᱣᱟᱞ ᱠᱟᱛᱮ ᱵᱤᱰᱟᱹᱣ ᱦᱩᱭᱩᱜ ᱠᱟᱱᱟ...", loadingSub: "ᱵᱟᱹᱭ ᱱᱮᱴ ᱨᱮᱦᱚᱸ ᱞᱚᱜᱚᱱ ᱠᱟᱹᱢᱤ ᱞᱟᱹᱜᱤᱫ ᱰᱟᱴᱟ ᱠᱚᱢ ᱟᱠᱟᱱᱟ" },
             sd: { name: "Sindhi", locale: "ur-IN", scanHeading: "فصل جي چڪاس ڪريو", scanSub: "بيمار پن يا ٻوٽي جو صاف فوٽو ڪڍو يا گيلري مان چونڊيو", btnCamera: "ڪئميرا کوليو", btnGallery: "فوٽو چونڊيو", analyzeBtn: "🔍 فوري طور بيماري سڃاڻو", loadingTitle: "فوٽو هلڪو ڪري جاچ ڪئي پئي وڃي...", loadingSub: "سست نيٽ تي به تيز ڪم ڪرڻ لاءِ ڊيٽا گهٽايو ويو آهي" },
             ta: { name: "Tamil", locale: "ta-IN", scanHeading: "பயிரை பரிசோதிக்கவும்", scanSub: "நோயுற்ற இலை அல்லது செடியின் தெளிவான புகைப்படத்தை எடுக்கவும்", btnCamera: "கேமராவைத் திற", btnGallery: "படத்தைத் தேர்ந்தெடு", analyzeBtn: "🔍 உடனடியாக நோயைக் கண்டறியவும்", loadingTitle: "புகைப்படத்தைச் சுருக்கி ஆய்வு செய்கிறோம்...", loadingSub: "மெதுவான இணையத்திலும் விரைவாகச் செயல்பட தரவு குறைக்கப்பட்டுள்ளது" },
-            te: { name: "Telugu", locale: "te-IN", scanHeading: "పంటను పరీక్షించండి", scanSub: "తెగులు సోకిన ఆకు లేదా మొక్క యొక్క స్పష్టమైన ఫోటో తీయండి", btnCamera: "కెమెరా తెరవండి", btnGallery: "ఫోటో ఎంచుకోండి", analyzeBtn: "🔍 వెంటనే వ్యాధిని గుర్తించండి", loadingTitle: "ఫోటోను తగ్గించి పరీక్షిస్తున్నాము...", loadingSub: "నెమ్మదిగా ఉండే నెట్‌లో కూడా వేగంగా పనిచేయడానికి డేటా తగ్గించబడింది" },
+            te: { name: "Telugu", locale: "te-IN", scanHeading: "పంటను పరీక్షించండి", scanSub: "తెగులు సోకిన ఆకు లేదా మొక్క యొక్క స్పష్టమైన ఫోటో తీయండి", btnCamera: "కెమెరా తెరవండి", btnGallery: "ఫోటో ఎంచుకోండి", analyzeBtn: "🔍 వెంటనే వ్యాధిని గుర్తించండి", loadingTitle: "ఫോട്ടోను తగ్గించి పరీక్షిస్తున్నాము...", loadingSub: "నెమ్మదిగా ఉండే నెట్‌లో కూడా వేగంగా పనిచేయడానికి డేటా తగ్గించబడింది" },
             ur: { name: "Urdu", locale: "ur-IN", scanHeading: "فصل کی جانچ کریں", scanSub: "بیمار پتے یا پودے کی صاف تصویر کھینچیں یا گیلری سے منتخب کریں", btnCamera: "کیمرہ کھولیں", btnGallery: "تصویر منتخب کریں", analyzeBtn: "🔍 فوری طور پر بیماری پہچانیں", loadingTitle: "تصویر کو ہلکا کرکے جانچ کی جا رہی ہے...", loadingSub: "سلو نیٹ پر بھی تیز کام کرنے کے لیے ڈیٹا کم کیا گیا ہے" }
         };
 
@@ -401,6 +413,43 @@
             document.getElementById('toastMsg').innerText = msg;
             box.classList.remove('hidden');
             setTimeout(() => box.classList.add('hidden'), 5000);
+        }
+
+        // --- Share App & Share Diagnosis Functions ---
+        async function shareApp() {
+            const appUrl = window.location.href.startsWith('http') ? window.location.href : 'https://vklohamror.github.io/kisanaidocter/';
+            const shareText = `🌱 *KisanAI - स्मार्ट फसल डॉक्टर* 🌾\nअब घर बैठे अपने मोबाइल से फोटो खींचकर फसल की बीमारी और सटीक दवा जानें (22 भारतीय भाषाओं में उपलब्ध)!\n\nअभी इस्तेमाल करें: ${appUrl}`;
+
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: 'KisanAI - स्मार्ट फसल डॉक्टर',
+                        text: shareText,
+                        url: appUrl
+                    });
+                } catch (err) {}
+            } else {
+                const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`;
+                window.open(waUrl, '_blank');
+            }
+        }
+
+        async function shareDiagnosisReport() {
+            if (!currentDiagnosis) return;
+            const appUrl = window.location.href.startsWith('http') ? window.location.href : 'https://vklohamror.github.io/kisanaidocter/';
+            const reportText = `🌱 *KisanAI फसल डॉक्टर रिपोर्ट* 🩺\n\n*पौधा:* ${currentDiagnosis.plantName}\n*समस्या/बीमारी:* ${currentDiagnosis.diseaseName} (${currentDiagnosis.severity})\n*लक्षण:* ${currentDiagnosis.symptoms}\n\n🌿 *देसी/जैविक इलाज:* ${currentDiagnosis.organicTreatment}\n🧪 *रासायनिक दवा:* ${currentDiagnosis.chemicalName} (${currentDiagnosis.dosage})\n\nआप भी अपनी फसल की जांच करें: ${appUrl}`;
+
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: `${currentDiagnosis.plantName} - KisanAI रिपोर्ट`,
+                        text: reportText
+                    });
+                } catch (err) {}
+            } else {
+                const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(reportText)}`;
+                window.open(waUrl, '_blank');
+            }
         }
 
         function changeLanguage() {
