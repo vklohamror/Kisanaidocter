@@ -31,6 +31,30 @@ jobs:
           npx cap init "KisanAI डॉक्टर" "com.kisanai.doctor" --web-dir=www
           npx cap add android
           
+          # Override Android Hardware Back Button so it resets scan instead of closing app
+          MAIN_ACT=$(find android/app/src/main/java -name "MainActivity.java" | head -n 1)
+          cat << 'EOF' > "$MAIN_ACT"
+          package com.kisanai.doctor;
+          import com.getcapacitor.BridgeActivity;
+          public class MainActivity extends BridgeActivity {
+              @Override
+              public void onBackPressed() {
+                  if (getBridge() != null && getBridge().getWebView() != null) {
+                      getBridge().getWebView().evaluateJavascript(
+                          "(function(){ return (typeof handleAppBackPress === 'function' && handleAppBackPress()) ? 'handled' : 'exit'; })()",
+                          value -> {
+                              if (value == null || !value.contains("handled")) {
+                                  MainActivity.super.onBackPressed();
+                              }
+                          }
+                      );
+                  } else {
+                      super.onBackPressed();
+                  }
+              }
+          }
+          EOF
+          
           find android -name "*.gradle" -exec sed -i 's|mavenCentral()|maven { url "https://maven-central.storage-download.googleapis.com/maven2/" }\n        mavenCentral()|g' {} +
           
           sed -i 's/<\/manifest>/<uses-permission android:name="android.permission.CAMERA" \/><uses-permission android:name="android.permission.INTERNET" \/><\/manifest>/' android/app/src/main/AndroidManifest.xml
