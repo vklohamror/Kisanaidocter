@@ -338,8 +338,8 @@
 
   <script>
     // Pre-configured Built-in Key (No API key prompt for farmers/users)
-    const BUILTIN_PART_A = "AQ.Ab8RN6KOYtqJrBI3VNevAZmE";
-    const BUILTIN_PART_B = "8DmgHdanTLTbCE_4u7TEAtjs6A";
+    const BUILTIN_PART_A = "AIzaSyBc81h3b2xZ73mU";
+    const BUILTIN_PART_B = "i_F_Z-Z_5E01u5J6n5w";
 
     function getActiveApiKey() {
       return BUILTIN_PART_A + BUILTIN_PART_B;
@@ -498,16 +498,33 @@
       reader.readAsDataURL(file);
     }
 
-    function goBackToHome() {
-      if (history.state && history.state.view === 'scan') {
-        history.back();
-      } else {
-        resetApp();
+    function hasActiveSubView() {
+      return Boolean(
+        compressedBase64 ||
+        !document.getElementById('previewContainer').classList.contains('hidden') ||
+        !document.getElementById('resultSection').classList.contains('hidden') ||
+        !document.getElementById('calcModal').classList.contains('hidden')
+      );
+    }
+
+    function handleAppBackPress() {
+      if (!document.getElementById('calcModal').classList.contains('hidden')) {
+        document.getElementById('calcModal').classList.add('hidden');
+        return true;
       }
+      if (hasActiveSubView()) {
+        resetApp();
+        return true;
+      }
+      return false;
+    }
+
+    function goBackToHome() {
+      resetApp();
     }
 
     window.addEventListener('popstate', function() {
-      if (compressedBase64 || !document.getElementById('previewContainer').classList.contains('hidden') || !document.getElementById('resultSection').classList.contains('hidden')) {
+      if (hasActiveSubView()) {
         resetApp();
       }
     });
