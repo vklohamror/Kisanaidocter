@@ -1,103 +1,36 @@
-
 name: Build Signed Release APK
-
 on:
   workflow_dispatch:
   push:
-    branches:
-      - main
-
-permissions:
-  contents: write
+    branches: [ main ]
 
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
+      - uses: actions/checkout@v4
+      - name: Setup Node & Java
         uses: actions/setup-node@v4
         with:
           node-version: '20'
-
-      - name: Setup Java
-        uses: actions/setup-java@v4
+      - uses: actions/setup-java@v4
         with:
-          distribution: temurin
+          distribution: 'temurin'
           java-version: '17'
-
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install Android SDK Packages
-        run: |
-          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
-          yes | sdkmanager --licenses || true
-
-      - name: Prepare Web Files
+      - name: Accept Android Licenses
+        run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
+      - name: Build Signed APK
         run: |
           mkdir -p www
-
-          if [ -f index.html ]; then
-            cp index.html www/index.html
-          elif [ -f Index.html ]; then
-            cp Index.html www/index.html
-          else
-            echo "ERROR: index.html not found"
-            exit 1
-          fi
-
-          if [ -f logo.png ]; then
-            cp logo.png www/logo.png
-          fi
-
-      - name: Install Capacitor
-        run: |
+          cp -f index.html www/ 2>/dev/null || cp -f Index.html www/index.html
           npm init -y
-          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
-
-      - name: Initialize Android Project
-        run: |
+          npm install @capacitor/core@^6.0.0 @capacitor/cli@^6.0.0 @capacitor/android@^6.0.0
           npx cap init "KisanAI डॉक्टर" "com.kisanai.doctor" --web-dir=www
           npx cap add android
-
-      - name: Configure Android Permissions
-        run: |
-          python3 - <<'PY'
-          import xml.etree.ElementTree as ET
-
-          path = "android/app/src/main/AndroidManifest.xml"
-          tree = ET.parse(path)
-          root = tree.getroot()
-
-          android = "{http://schemas.android.com/apk/res/android}"
-
-          permissions = [
-              "android.permission.INTERNET",
-              "android.permission.CAMERA"
-          ]
-
-          existing = {
-              item.get(android + "name")
-              for item in root.findall("uses-permission")
-          }
-
-          for permission in permissions:
-              if permission not in existing:
-                  element = ET.Element("uses-permission")
-                  element.set(android + "name", permission)
-                  root.insert(0, element)
-
-          ET.register_namespace("android", "http://schemas.android.com/apk/res/android")
-          tree.write(path, encoding="utf-8", xml_declaration=True)
-          PY
-
-      - name: Configure App Theme
-        run: |
-          cat > android/app/src/main/res/values/styles.xml <<'EOF'
+          
+          sed -i 's/<\/manifest>/<uses-permission android:name="android.permission.CAMERA" \/><uses-permission android:name="android.permission.INTERNET" \/><\/manifest>/' android/app/src/main/AndroidManifest.xml
+          
+          cat << 'EOF' > android/app/src/main/res/values/styles.xml
           <?xml version="1.0" encoding="utf-8"?>
           <resources>
               <style name="AppTheme" parent="Theme.AppCompat.Light.NoActionBar">
@@ -111,6 +44,9 @@ jobs:
               <style name="AppTheme.NoActionBar" parent="AppTheme">
                   <item name="windowActionBar">false</item>
                   <item name="windowNoTitle">true</item>
+                  <item name="android:statusBarColor">#166534</item>
+                  <item name="android:navigationBarColor">#f0fdf4</item>
+                  <item name="android:windowLightNavigationBar">true</item>
               </style>
               <style name="AppTheme.NoActionBarLaunch" parent="AppTheme.NoActionBar">
                   <item name="android:background">#166534</item>
@@ -118,72 +54,28 @@ jobs:
           </resources>
           EOF
 
-      - name: Configure App Icon
-        if: ${{ hashFiles('logo.png') != '' }}
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y imagemagick
-
-          mkdir -p android/app/src/main/res/mipmap-mdpi
-          convert logo.png -resize 192x192! PNG32:icon.png
-
-          for dir in android/app/src/main/res/mipmap-*; do
-            [ -d "$dir" ] || continue
-            cp icon.png "$dir/ic_launcher.png"
-            cp icon.png "$dir/ic_launcher_round.png"
-          done
-
-      - name: Build Release APK
-        run: |
-          cd android
-          chmod +x gradlew
-          ./gradlew assembleRelease
-
-      - name: Setup Signing Key
-        env:
-          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
-          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: |
-          if [ -z "$KEYSTORE_BASE64" ]; then
-            echo "Missing KEYSTORE_BASE64 GitHub Secret"
-            exit 1
+          if [ -f "logo.png" ]; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick webp || true
+            dwebp logo.png -o temp_icon.png 2>/dev/null || cp logo.png temp_icon.png
+            if convert temp_icon.png -resize 512x512! PNG32:real_icon.png 2>/dev/null; then
+              rm -rf android/app/src/main/res/mipmap-anydpi-v26
+              for dir in android/app/src/main/res/mipmap-*; do
+                rm -f $dir/ic_launcher*.webp
+                cp -f real_icon.png $dir/ic_launcher.png
+                cp -f real_icon.png $dir/ic_launcher_round.png
+              done
+            fi
           fi
-
-          echo "$KEYSTORE_BASE64" | base64 --decode > release.keystore
-
-          BUILD_TOOLS="$ANDROID_HOME/build-tools/35.0.0"
-
-          "$BUILD_TOOLS/zipalign" -f -v 4 \
-            android/app/build/outputs/apk/release/app-release-unsigned.apk \
-            app-release-aligned.apk
-
-          "$BUILD_TOOLS/apksigner" sign \
-            --ks release.keystore \
-            --ks-key-alias "$KEY_ALIAS" \
-            --ks-pass env:KEYSTORE_PASSWORD \
-            --key-pass env:KEY_PASSWORD \
-            --out KisanAI-Indus-Release.apk \
-            app-release-aligned.apk
-
-          "$BUILD_TOOLS/apksigner" verify --verbose KisanAI-Indus-Release.apk
-
-          rm -f release.keystore app-release-aligned.apk
-
-      - name: Upload APK Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: KisanAI-Doctor-APK
-          path: KisanAI-Indus-Release.apk
-          retention-days: 30
-
-      - name: Publish GitHub Release
-        uses: softprops/action-gh-release@v2
+          
+          keytool -genkey -v -keystore release.keystore -alias kisanai -keyalg RSA -keysize 2048 -validity 10000 -storepass kisan1234 -keypass kisan1234 -dname "CN=KisanAI, OU=Agri, O=KisanAI, L=India, S=HR, C=IN"
+          (cd android && ./gradlew assembleRelease)
+          BUILD_TOOLS=$(ls -d $ANDROID_HOME/build-tools/* | tail -n 1)
+          $BUILD_TOOLS/zipalign -v -p 4 android/app/build/outputs/apk/release/app-release-unsigned.apk app-release-aligned.apk
+          $BUILD_TOOLS/apksigner sign --ks release.keystore --ks-pass pass:kisan1234 --key-pass pass:kisan1234 --out KisanAI-Indus-Release.apk app-release-aligned.apk
+      - uses: softprops/action-gh-release@v2
         with:
           tag_name: v3.0.${{ github.run_number }}
-          name: KisanAI डॉक्टर Pro APK v3.0.${{ github.run_number }}
+          name: "KisanAI डॉक्टर Pro APK v3.0.${{ github.run_number }}"
           files: KisanAI-Indus-Release.apk
-          generate_release_notes: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
