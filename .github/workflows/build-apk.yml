@@ -4,33 +4,46 @@ on:
   push:
     branches: [ main ]
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Setup Node & Java
-        uses: actions/setup-node@v4
+
+      - uses: actions/setup-node@v4
         with:
           node-version: '20'
+
       - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
+
       - name: Accept Android Licenses
         run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
+
       - name: Build Signed APK
         run: |
+          set -e
           mkdir -p www
-          cp -f index.html www/ 2>/dev/null || cp -f Index.html www/index.html
+          if [ -f index.html ]; then cp -f index.html www/index.html; else cp -f Index.html www/index.html; fi
+          [ -f logo.png ] && cp -f logo.png www/logo.png || true
+
           npm init -y
           npm install @capacitor/core@^6.0.0 @capacitor/cli@^6.0.0 @capacitor/android@^6.0.0
           npx cap init "KisanAI" "com.kisanai.doctor" --web-dir=www
           npx cap add android
-          sed -i 's/<\/manifest>/<uses-permission android:name="android.permission.CAMERA" \/><uses-permission android:name="android.permission.INTERNET" \/><\/manifest>/' android/app/src/main/AndroidManifest.xml
+
+          MANIFEST=android/app/src/main/AndroidManifest.xml
+          grep -q "android.permission.CAMERA" $MANIFEST || sed -i 's#</manifest>#<uses-permission android:name="android.permission.CAMERA" /></manifest>#' $MANIFEST
+          grep -q "android.permission.INTERNET" $MANIFEST || sed -i 's#</manifest>#<uses-permission android:name="android.permission.INTERNET" /></manifest>#' $MANIFEST
+
           if [ -f "logo.png" ]; then
-            pip install pillow -q || true
-            if python3 -c "from PIL import Image; Image.open('logo.png').convert('RGBA').resize((512,512)).save('real_icon.png', 'PNG')" 2>/dev/null; then
+            pip install pillow -q --break-system-packages || true
+            if python3 -c "from PIL import Image; Image.open('logo.png').convert('RGBA').resize((512,512)).save('real_icon.png', 'PNG')"; then
               rm -rf android/app/src/main/res/mipmap-anydpi-v26
               for dir in android/app/src/main/res/mipmap-*; do
                 rm -f $dir/ic_launcher*.webp
@@ -39,11 +52,15 @@ jobs:
               done
             fi
           fi
-          keytool -genkey -v -keystore release.keystore -alias kisanai -keyalg RSA -keysize 2048 -validity 10000 -storepass kisan1234 -keypass kisan1234 -dname "CN=KisanAI, OU=Agri, O=KisanAI, L=India, S=HR, C=IN"
-          (cd android && ./gradlew assembleRelease)
-          BUILD_TOOLS=$(ls -d $ANDROID_HOME/build-tools/* | tail -n 1)
+
+          keytool -genkey -v -keystore release.keystore -alias kisanai -keyalg RSA -keysize 2048 -validity 10000 -storepass kisan1234 -keypass kisan1234 -dname "CN=KisanAI, OU=Agri, O=KisanAI, L=India, ST=HR, C=IN"
+
+          (cd android && chmod +x gradlew && ./gradlew assembleRelease)
+
+          BUILD_TOOLS=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -n 1)
           $BUILD_TOOLS/zipalign -v -p 4 android/app/build/outputs/apk/release/app-release-unsigned.apk app-release-aligned.apk
           $BUILD_TOOLS/apksigner sign --ks release.keystore --ks-pass pass:kisan1234 --key-pass pass:kisan1234 --out KisanAI-Indus-Release.apk app-release-aligned.apk
+
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: v2.0.${{ github.run_number }}
