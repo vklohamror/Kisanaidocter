@@ -507,7 +507,7 @@
                   { inline_data: { mime_type: "image/jpeg", data: base64Img } }
                 ]
               }],
-              generationConfig: { temperature: 0.2, maxOutputTokens: 1000 }
+              generationConfig: { temperature: 0.2, maxOutputTokens: 2048, responseMimeType: "application/json" }
             })
           });
           const data = await res.json();
