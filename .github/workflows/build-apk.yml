@@ -29,11 +29,13 @@ jobs:
           npx cap add android
           sed -i 's/<\/manifest>/<uses-permission android:name="android.permission.CAMERA" \/><uses-permission android:name="android.permission.INTERNET" \/><\/manifest>/' android/app/src/main/AndroidManifest.xml
           if [ -f "logo.png" ]; then
+            pip install pillow -q
+            python3 -c "from PIL import Image; Image.open('logo.png').convert('RGBA').resize((512,512)).save('real_icon.png', 'PNG')"
             rm -rf android/app/src/main/res/mipmap-anydpi-v26
             for dir in android/app/src/main/res/mipmap-*; do
               rm -f $dir/ic_launcher*.webp
-              cp logo.png $dir/ic_launcher.png
-              cp logo.png $dir/ic_launcher_round.png
+              cp real_icon.png $dir/ic_launcher.png
+              cp real_icon.png $dir/ic_launcher_round.png
             done
           fi
           keytool -genkey -v -keystore release.keystore -alias kisanai -keyalg RSA -keysize 2048 -validity 10000 -storepass kisan1234 -keypass kisan1234 -dname "CN=KisanAI, OU=Agri, O=KisanAI, L=India, S=HR, C=IN"
