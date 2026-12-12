@@ -28,6 +28,9 @@ jobs:
           npx cap init "KisanAI डॉक्टर" "com.kisanai.doctor" --web-dir=www
           npx cap add android
           
+          # Use Google's fast Maven Central mirror to avoid 429 rate limits
+          find android -name "*.gradle" -exec sed -i 's|mavenCentral()|maven { url "https://maven-central.storage-download.googleapis.com/maven2/" }\n        mavenCentral()|g' {} +
+          
           sed -i 's/<\/manifest>/<uses-permission android:name="android.permission.CAMERA" \/><uses-permission android:name="android.permission.INTERNET" \/><\/manifest>/' android/app/src/main/AndroidManifest.xml
           
           cat << 'EOF' > android/app/src/main/res/values/styles.xml
